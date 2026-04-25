@@ -131,8 +131,8 @@ export async function POST() {
     }
 
     // Invalidate all caches after bulk import
-    revalidateTag("movies", "max");
-    revalidateTag("clips", "max");
+    revalidateTag("movies");
+    revalidateTag("clips");
 
     return NextResponse.json({
       success: true,

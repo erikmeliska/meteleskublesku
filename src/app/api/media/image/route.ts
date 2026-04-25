@@ -3,10 +3,19 @@ import { readBinaryCache, writeBinaryCache } from "@/lib/cache";
 
 const OLD_URL = process.env.NEXT_PUBLIC_OLD_URL || "http://meteleskublesku.cz";
 
+function isSafePath(path: string): boolean {
+  const normalized = path.replace(/^[/\\]+/, "").replace(/\\/g, "/");
+  return !normalized.includes("..") && !normalized.startsWith(".");
+}
+
 export async function GET(request: NextRequest) {
   const path = request.nextUrl.searchParams.get("path");
   if (!path) {
     return NextResponse.json({ error: "Missing path parameter" }, { status: 400 });
+  }
+
+  if (!isSafePath(path)) {
+    return NextResponse.json({ error: "Invalid path" }, { status: 400 });
   }
 
   const contentType = path.endsWith(".png") ? "image/png" : "image/jpeg";

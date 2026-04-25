@@ -77,7 +77,7 @@ export async function POST() {
 
   // Invalidate clip caches after duration updates
   if (updated > 0) {
-    revalidateTag("clips", "max");
+    revalidateTag("clips");
   }
 
   return NextResponse.json({ updated, totalMovies: legacyMovies.length, errors: errors.slice(0, 10) });

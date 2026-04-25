@@ -52,7 +52,7 @@ export async function POST() {
 
   // Invalidate movie caches after image updates
   if (updated > 0) {
-    revalidateTag("movies", "max");
+    revalidateTag("movies");
   }
 
   return NextResponse.json({ updated, errors: errors.slice(0, 10), totalErrors: errors.length });
