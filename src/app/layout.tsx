@@ -28,6 +28,13 @@ export default function RootLayout({
 }) {
   return (
     <html lang="cs" suppressHydrationWarning>
+      <head>
+        <script
+          defer
+          src="https://analytics.ixy.sk/script.js"
+          data-website-id="1ec30668-5d79-41cb-a6dc-19fcbf54aa06"
+        />
+      </head>
       <body className={inter.className}>
         <Providers>
           <div className="relative flex min-h-screen flex-col">
